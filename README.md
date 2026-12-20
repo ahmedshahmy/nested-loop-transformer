@@ -2,7 +2,7 @@
 
 Code, results, logs and paper for: **"Loops Within Loops: Nested Weight-Sharing
 Schedules for Transformers on Modular Arithmetic"** (Ahamed Shahmy, 2026 —
-arXiv submission in progress; see `paper/paper.tex`).
+arXiv submission in progress — source `paper/paper.tex`, compiled PDF `paper/paper.pdf`, submission guide `paper/SUBMIT_ARXIV.md`. Code released at github.com/ahmedshahmy/nested-loop-transformer).
 
 **Idea (from a hand sketch):** a transformer organised in groups of 5 layers, wrapped
 in *nested* loops whose repetition counts halve with depth (10 layers → 4, 2;
