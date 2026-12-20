@@ -1,0 +1,5 @@
+# reproducible artifacts (regenerate with the scripts; ~130 MB)
+ckpt_*.pt
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,18 @@
+  [v2_G2_nested_p307_cur30] step    500/8000  loss 5.6149  acc 0.0033  (20s)
+  [v2_G2_nested_p307_cur30] step   1000/8000  loss 5.4744  acc 0.0142  (47s)
+  [v2_G2_nested_p307_cur30] step   1500/8000  loss 1.8419  acc 0.3490  (80s)
+  [v2_G2_nested_p307_cur30] step   2000/8000  loss 0.7040  acc 0.7092  (123s)
+  [v2_G2_nested_p307_cur30] step   2500/8000  loss 0.4230  acc 0.9135  (175s)
+  [v2_G2_nested_p307_cur30] step   3000/8000  loss 0.6128  acc 0.8333  (231s)
+  [v2_G2_nested_p307_cur30] step   3500/8000  loss 0.1141  acc 0.9750  (286s)
+  [v2_G2_nested_p307_cur30] step   4000/8000  loss 0.0381  acc 0.9953  (342s)
+  [v2_G2_nested_p307_cur30] step   4500/8000  loss 0.0564  acc 0.9858  (398s)
+  [v2_G2_nested_p307_cur30] step   5000/8000  loss 0.0059  acc 0.9986  (459s)
+  [v2_G2_nested_p307_cur30] step   5500/8000  loss 0.0144  acc 0.9970  (515s)
+  [v2_G2_nested_p307_cur30] step   6000/8000  loss 0.0012  acc 0.9997  (571s)
+  [v2_G2_nested_p307_cur30] step   6500/8000  loss 0.0001  acc 1.0000  (627s)
+  [v2_G2_nested_p307_cur30] step   7000/8000  loss 0.0001  acc 1.0000  (683s)
+  [v2_G2_nested_p307_cur30] step   7500/8000  loss 0.0000  acc 1.0000  (739s)
+  [v2_G2_nested_p307_cur30] step   8000/8000  loss 0.0001  acc 1.0000  (795s)
+  [v2_G2_nested_p307_cur30] DONE acc=1.0 best=1.0 params=2,063,816 in 795s
+

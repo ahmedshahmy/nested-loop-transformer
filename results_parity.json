@@ -1,0 +1,17 @@
+{
+  "task": "parity of 10-bit binary string, predict at last position; 50k train, 10k eval (N=10), 20k OOD (N=16)",
+  "budget": "6000 steps, batch 512, lr 3e-3, one-cycle",
+  "plain5": {
+    "params": 994178,
+    "eval_len10": 0.4991,
+    "ood_len16": 0.497,
+    "note": "completed 6k steps; loss flat at ln(2)=0.693 the entire run \u2014 never learned"
+  },
+  "v2G2nested": {
+    "params": 2063816,
+    "eval_len10": 0.4991,
+    "ood_len16": 0.497,
+    "note": "KILLED at step 2000/6000: loss flat at ln(2), no sign of learning \u2014 10-bit parity is beyond both models at this budget/scale (null result)"
+  },
+  "conclusion": "NULL for both architectures \u2014 consistent with literature that parity requires either larger training budgets or induction-head-friendly structure; not discriminative at this scale"
+}

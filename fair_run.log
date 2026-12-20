@@ -1,0 +1,48 @@
+  [base5_p307] step    500/8000  loss 5.7087  test_acc 0.0047  (13s)
+  [base5_p307] step   1000/8000  loss 3.0818  test_acc 0.0844  (22s)
+  [base5_p307] step   1500/8000  loss 2.5652  test_acc 0.1223  (31s)
+  [base5_p307] step   2000/8000  loss 2.2231  test_acc 0.1586  (41s)
+  [base5_p307] step   2500/8000  loss 2.2115  test_acc 0.1672  (50s)
+  [base5_p307] step   3000/8000  loss 1.7837  test_acc 0.2701  (59s)
+  [base5_p307] step   3500/8000  loss 1.8718  test_acc 0.2258  (68s)
+  [base5_p307] step   4000/8000  loss 1.5039  test_acc 0.3194  (77s)
+  [base5_p307] step   4500/8000  loss 1.4407  test_acc 0.3581  (86s)
+  [base5_p307] step   5000/8000  loss 1.3871  test_acc 0.3803  (95s)
+  [base5_p307] step   5500/8000  loss 1.2173  test_acc 0.4448  (104s)
+  [base5_p307] step   6000/8000  loss 1.0061  test_acc 0.5640  (113s)
+  [base5_p307] step   6500/8000  loss 0.9926  test_acc 0.6157  (122s)
+  [base5_p307] step   7000/8000  loss 0.8845  test_acc 0.6530  (131s)
+  [base5_p307] step   7500/8000  loss 0.8671  test_acc 0.6854  (140s)
+  [base5_p307] step   8000/8000  loss 0.8637  test_acc 0.7047  (149s)
+  [base5_p307] DONE acc=0.7047 (carry 0.7062 / no-carry 0.7014) params=1,071,156 in 149s
+
+  [plain10_p307] step    500/8000  loss 5.7403  test_acc 0.0035  (25s)
+  [plain10_p307] step   1000/8000  loss 5.7192  test_acc 0.0039  (50s)
+  [plain10_p307] step   1500/8000  loss 5.7263  test_acc 0.0043  (75s)
+  [plain10_p307] step   2000/8000  loss 5.7308  test_acc 0.0031  (100s)
+  [plain10_p307] step   2500/8000  loss 5.7246  test_acc 0.0040  (125s)
+  [plain10_p307] step   3000/8000  loss 5.7277  test_acc 0.0043  (150s)
+  [plain10_p307] step   3500/8000  loss 5.7255  test_acc 0.0041  (175s)
+  [plain10_p307] step   4000/8000  loss 5.7249  test_acc 0.0025  (200s)
+  [plain10_p307] step   4500/8000  loss 5.7239  test_acc 0.0027  (224s)
+  [plain10_p307] step   5000/8000  loss 5.7295  test_acc 0.0027  (249s)
+  [plain10_p307] step   5500/8000  loss 5.7305  test_acc 0.0045  (274s)
+  [plain10_p307] step   6000/8000  loss 5.7230  test_acc 0.0043  (299s)
+  [plain10_p307] step   6500/8000  loss 5.7264  test_acc 0.0042  (324s)
+  [plain10_p307] step   7000/8000  loss 5.7196  test_acc 0.0034  (349s)
+  [plain10_p307] step   7500/8000  loss 5.7227  test_acc 0.0035  (373s)
+  [plain10_p307] step   8000/8000  loss 5.7214  test_acc 0.0034  (399s)
+  [plain10_p307] DONE acc=0.0034 (carry 0.0044 / no-carry 0.0013) params=2,062,516 in 399s
+
+{
+  "base5_p307": {
+    "acc": 0.7047,
+    "best": 0.7047,
+    "params": 1071156
+  },
+  "plain10_p307": {
+    "acc": 0.0034,
+    "best": 0.0045,
+    "params": 2062516
+  }
+}

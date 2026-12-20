@@ -1,0 +1,97 @@
+{
+  "variant": "v2_G2_nested_p307_cur30",
+  "G": 2,
+  "mode": "nested",
+  "P": 307,
+  "params": 2063816,
+  "pass_emb": true,
+  "gate_init": 0.0,
+  "cur_frac": 0.3,
+  "final_test_acc": 1.0,
+  "best_test_acc": 1.0,
+  "acc_with_carry": 1.0,
+  "acc_no_carry": 1.0,
+  "train_seconds": 795,
+  "history": [
+    {
+      "step": 500,
+      "loss": 5.6149,
+      "test_acc": 0.0033
+    },
+    {
+      "step": 1000,
+      "loss": 5.4744,
+      "test_acc": 0.0142
+    },
+    {
+      "step": 1500,
+      "loss": 1.8419,
+      "test_acc": 0.349
+    },
+    {
+      "step": 2000,
+      "loss": 0.704,
+      "test_acc": 0.7092
+    },
+    {
+      "step": 2500,
+      "loss": 0.423,
+      "test_acc": 0.9135
+    },
+    {
+      "step": 3000,
+      "loss": 0.6128,
+      "test_acc": 0.8333
+    },
+    {
+      "step": 3500,
+      "loss": 0.1141,
+      "test_acc": 0.975
+    },
+    {
+      "step": 4000,
+      "loss": 0.0381,
+      "test_acc": 0.9953
+    },
+    {
+      "step": 4500,
+      "loss": 0.0564,
+      "test_acc": 0.9858
+    },
+    {
+      "step": 5000,
+      "loss": 0.0059,
+      "test_acc": 0.9986
+    },
+    {
+      "step": 5500,
+      "loss": 0.0144,
+      "test_acc": 0.997
+    },
+    {
+      "step": 6000,
+      "loss": 0.0012,
+      "test_acc": 0.9997
+    },
+    {
+      "step": 6500,
+      "loss": 0.0001,
+      "test_acc": 1.0
+    },
+    {
+      "step": 7000,
+      "loss": 0.0001,
+      "test_acc": 1.0
+    },
+    {
+      "step": 7500,
+      "loss": 0.0,
+      "test_acc": 1.0
+    },
+    {
+      "step": 8000,
+      "loss": 0.0001,
+      "test_acc": 1.0
+    }
+  ]
+}

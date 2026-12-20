@@ -1,0 +1,18 @@
+  [v2_G2_flat_p307] step    500/8000  loss 5.6592  acc 0.0033  (36s)
+  [v2_G2_flat_p307] step   1000/8000  loss 5.4774  acc 0.0146  (72s)
+  [v2_G2_flat_p307] step   1500/8000  loss 3.4180  acc 0.1310  (108s)
+  [v2_G2_flat_p307] step   2000/8000  loss 0.5638  acc 0.9082  (144s)
+  [v2_G2_flat_p307] step   2500/8000  loss 0.0830  acc 0.9848  (180s)
+  [v2_G2_flat_p307] step   3000/8000  loss 0.0819  acc 0.9769  (216s)
+  [v2_G2_flat_p307] step   3500/8000  loss 0.0555  acc 0.9839  (252s)
+  [v2_G2_flat_p307] step   4000/8000  loss 0.0410  acc 0.9837  (288s)
+  [v2_G2_flat_p307] step   4500/8000  loss 0.0259  acc 0.9944  (325s)
+  [v2_G2_flat_p307] step   5000/8000  loss 0.0036  acc 0.9999  (361s)
+  [v2_G2_flat_p307] step   5500/8000  loss 0.0002  acc 0.9999  (403s)
+  [v2_G2_flat_p307] step   6000/8000  loss 0.0000  acc 1.0000  (439s)
+  [v2_G2_flat_p307] step   6500/8000  loss 0.0000  acc 1.0000  (475s)
+  [v2_G2_flat_p307] step   7000/8000  loss 0.0000  acc 1.0000  (512s)
+  [v2_G2_flat_p307] step   7500/8000  loss 0.0000  acc 1.0000  (548s)
+  [v2_G2_flat_p307] step   8000/8000  loss 0.0000  acc 1.0000  (584s)
+  [v2_G2_flat_p307] DONE acc=1.0 best=1.0 params=2,063,304 in 584s
+

@@ -1,0 +1,351 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\title{Loops Within Loops: Nested Weight-Sharing Schedules for\Transformers on Modular Arithmetic\\\large (an empirical note with ablations and five seeds)}
+\author{Ahamed Shahmy\\\small Independent researcher, Swansea, UK}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Weight-tied (looped) transformers reuse the same layers for multiple computational
+passes, decoupling parameter count from executed depth, but na\"ive weight tying is
+known to slow optimisation. We study a \emph{nested halving loop schedule}: the network
+is organised into groups of five layers and loop level $k$ wraps the first $G-k+1$
+groups, repeating $2^k$ times (15 layers $\rightarrow$ counts 8, 4, 2; when levels truly
+nest, effective passes multiply). On modular addition ($a+b \bmod p$), the raw
+nested-loop model converges far more slowly than a plain 5-layer transformer under a
+fixed step budget ($1.4$\% vs\ $70.5$--$91.7$\% test accuracy at $p{=}307$). A $2\times2$
+ablation (schedule embeddings $\times$ ReZero gates) shows the failure is caused by
+compounding residual distortion, not by missing pass identity: \textbf{zero-initialised
+(ReZero) residual gates alone lift the nested-loop model to 100\%}, while schedule
+embeddings alone do not ($0.4$\%). With ReZero gates, the nested-loop model reaches
+\textbf{100\% on 4 of 5 seeds} within 8k steps, whereas a plain 5-layer baseline never
+exceeds 91.7\% on any seed at 8k steps and plateaus at 76--83\% even when doubled to
+16k steps; a parameter-matched plain 10-layer transformer stays at chance (0.3\%).
+The fifth seed exhibits late, unstable grokking for both architectures (71.6\% at 16k
+steps, still climbing) --- we report this as a boundary condition rather than hide it.
+We delineate when nested weight sharing pays (parameter-bounded regimes where executed
+depth must exceed parameter depth) and when it does not (wall-clock; unstable seeds),
+and release code, schedules, checkpoints and all logs including negative results.
+\end{abstract}
+
+% ============================================================
+\section{Introduction}
+% ============================================================
+A standard transformer pays for depth in parameters: one forward pass per layer.
+Looped (weight-tied) transformers apply a shared stack of layers multiple times,
+buying executed depth with computation instead of capacity
+\citep{dehghani2019universal,bai2019deq,srivastava2015highway}. This is attractive where
+parameters are the binding constraint and tasks admit iterative solutions
+\citep{fan2025looped}, but weight tying is also known to complicate optimisation, and
+matched-budget comparisons against mainstream architectures on \emph{hard} algorithmic
+tasks are scarce.
+
+This note started from a hand-drawn template: groups of five transformer layers wrapped
+in \emph{nested} loops with halving counts --- 10 layers gives counts $(4,2)$; 15 layers
+gives $(8,4,2)$. We make five contributions:
+\begin{enumerate}
+  \item We formalise the schedule under two semantics (flat vs.\ truly nested) and show
+        raw nested looping \emph{fails} on hard modular arithmetic relative to a plain
+        baseline at matched budget (Sec.~\ref{sec:res1}).
+  \item A $2\times2$ ablation isolates the cause: compounding residual distortion,
+        not missing pass identity. Zero-initialised (ReZero) residual gates are the
+        essential fix; schedule embeddings are redundant when gates are present
+        (Sec.~\ref{sec:abl}).
+  \item With the fix, the nested-loop model reaches 100\% on 4/5 seeds in 8k steps;
+        the plain baseline never exceeds 91.7\% on any seed at 8k and plateaus at
+        76--83\% even at 16k steps; a parameter-matched plain 10-layer model stays at
+        chance (Sec.~\ref{sec:res2}).
+  \item We report boundaries honestly: the 15-layer fully-nested schedule (74
+        passes/step) fails within budget; 10-bit parity is null for both
+        architectures; one of five seeds groks late and unstably (Sec.~\ref{sec:res3}).
+  \item We state precisely when the template is worth using (Sec.~\ref{sec:disc}).
+\end{enumerate}
+
+% ============================================================
+\section{Related Work}
+% ============================================================
+\paragraph{Weight tying / recurrent depth.}
+The Universal Transformer applies one shared block $T$ times with step embeddings
+\citep{dehghani2019universal}; Deep Equilibrium Models cast tied computation as
+fixed-point solve \citep{bai2019deq}; ALBERT ties layers for compression
+\citep{lan2020albert}. ReZero showed zero-initialised residual gates enable stable
+training at extreme depth \citep{bachlechner2021rezero}; our ablation shows ReZero is
+also what makes \emph{deeply nested} tying trainable, and that pass-identity signals
+are secondary in this regime.
+
+\paragraph{Grokking and algorithmic tasks.}
+Modular addition is the canonical grokking benchmark: memorisation first, then a late
+phase transition to a generalising circuit \citep{power2022grokking}. Transition timing
+is highly sensitive to schedule, data coverage and seeds; we observed $20$-point
+accuracy swings between identical configurations differing only in RNG carry-over, and
+one of five seeds whose transition is late and non-monotonic (Sec.~\ref{sec:res3}).
+
+\paragraph{Looped transformers, recently.}
+Fan et al.\ show looped transformers with adaptive step counts improve length
+generalisation on RASP-L-composed tasks \citep{fan2025looped}; Le et al.\ survey
+architecture/training/inference axes and argue the benefits of parameter sharing depend
+on resource constraints and evaluation metrics \citep{le2026looped}. Our contribution
+fits their framing: a fixed halving-nested schedule plus one stabilising fix,
+evaluated against mainstream baselines at matched budget, with wall-clock costs stated
+explicitly.
+
+% ============================================================
+\section{Method}
+% ============================================================
+\paragraph{Schedule.}
+The model has $G$ groups of 5 pre-LN transformer blocks (multi-head attention + GELU
+FFN; $d{=}128$, 4 heads). Loop level $k$ ($k{=}1$ outermost) covers the first
+$G{-}k{+}1$ groups and repeats $2^k$ times. Two semantics:
+\textbf{flat} --- group $i$'s $2^{G-i}$ passes run contiguously ($G{=}3$: $[8,4,2]$,
+14 group-passes); \textbf{nested} --- levels nest, so effective passes multiply
+($G{=}3$: $[64,8,2]$, 74 group-passes; $G{=}2$: $[8,2]$, 10). Weights are shared
+within a group across passes; groups keep distinct weights.
+
+\paragraph{Why raw looping fails (v1).}
+Repeated application of identical pre-LN blocks compounds residual-stream updates,
+distorting activations before the optimiser can shape them; the net also cannot
+distinguish pass $j$ from pass $j'$ (a blind fixed-point iteration). Our ablation
+(Sec.~\ref{sec:abl}) shows the first is the dominant failure mode.
+
+\paragraph{Fixes (v2).}
+(i)~\textbf{ReZero gates}: each residual branch carries a learnable scalar initialised
+to $0$, so the unrolled network starts near identity \citep{bachlechner2021rezero}.
+(ii)~\textbf{Schedule (pass) embeddings}: a learned vector per schedule position added
+to the hidden state before each group pass (cf.\ Universal-Transformer step
+embeddings). (iii)~Optional \textbf{loop curriculum}: ramp schedule depth over the
+first 30\% of steps. Ablation: (i) alone suffices; (ii) alone does not; (i)+(ii) and
+(i)+(iii) all reach 100\%.
+
+% ============================================================
+\section{Experimental Setup}
+% ============================================================
+\textbf{Tasks.} (1) \emph{Modular addition}: input $[a,+,b]$, $a,b\sim\mathcal{U}[0,p)$,
+predict $(a{+}b)\bmod p$ at the final position; $p\in\{101,307\}$; 50k (p=101) / 120k
+(p=307, $\approx$1.3$\times$ pair-space coverage) training samples, 10k test. (2)
+\emph{Parity} of a 10-bit string (null result, Sec.~\ref{sec:res3}).
+\textbf{Budgets.} AdamW (wd 0.01), one-cycle LR (peak $3\!\times\!10^{-3}$, pct\_start
+0.1), batch 512, 8k steps (4k for G=3 nested at batch 256; 16k for the extended
+baseline and hard-seed continuation), grad-clip 1.0. \textbf{Hardware.} One Apple M1
+Max (64\,GB), MPS; runs 2--31 minutes. \textbf{Seeds.} Model init/batch order varied
+over $\{0,1,2,3,4\}$; data splits fixed for comparability. Sparse-coverage moduli
+($p\in\{1009,9973\}$) are unlearnable for \emph{all} architectures at these budgets
+(chance level; logs released) and are excluded from comparisons.
+
+% ============================================================
+\section{Results}
+% ============================================================
+\subsection{Raw nested looping loses to the baseline}
+\label{sec:res1}
+\begin{table}[h]\centering
+\caption{Modular addition $p{=}307$, matched budget (120k samples, 8k steps, batch
+512). Test accuracy.}
+\small
+\begin{tabular}{lccc}
+\toprule
+Model & Params & Test acc & Note \\
+\midrule
+Plain 5-layer (mainstream)        & 1.07M & 70.5\% & still climbing at 8k \\
+Plain 10-layer (param-matched)    & 2.06M &  0.3\% & never grokked in budget \\
+Nested loops v1 ($G{=}2$, $[8,2]$)  & 2.01M &  1.4\% & \\
+Flat loops v1 ($G{=}2$, $[4,2]$)    & 2.06M &  6.5\% & \\
+Flat loops v1 ($G{=}3$, $[8,4,2]$)  & 3.05M &  3.9\% & mid-transition when cut \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ablation: which fix matters}
+\label{sec:abl}
+\begin{table}[h]\centering
+\caption{$2\times2$ ablation, nested $G{=}2$, seed 0, $p{=}307$, 8k steps.
+Rows: schedule (pass) embeddings; columns: ReZero gates.}
+\small
+\begin{tabular}{lcc}
+\toprule
+ & no ReZero (std residual) & ReZero (gates init 0) \\
+\midrule
+no pass-emb (v1)          &  1.4\% & \textbf{100.0\%} \\
+pass-emb                  &  0.4\% & \textbf{100.0\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+ReZero gating is the essential fix; pass-identity embeddings alone do not help (and
+are redundant once gates are present). The dominant failure mode of raw looping is
+therefore compounding residual distortion, not the absence of pass identity.
+
+\subsection{Five seeds, and a harder budget for the baseline}
+\label{sec:res2}
+\begin{table}[h]\centering
+\caption{Test accuracy, $p{=}307$. v2 = nested $G{=}2$ with ReZero gates.
+Baseline columns: 8k-step one-cycle; 16k-step one-cycle (seeds 0--2 only).}
+\small
+\begin{tabular}{lccccc}
+\toprule
+ & \multicolumn{5}{c}{seed} \\
+\cmidrule(r){2-6}
+Model & 0 & 1 & 2 & 3 & 4 \\
+\midrule
+v2 nested @8k steps   & \textbf{100} & \textbf{100} & \textbf{100} & \textbf{100} & 40.0 \\
+v2 nested @16k steps  & --- & --- & --- & --- & 71.6$^{\dagger}$ \\
+baseline @8k steps    & 70.5 & 74.3 & 91.7 & 85.2 & 74.3 \\
+baseline @16k steps   & 81.8 & 82.8 & 75.9 & --- & --- \\
+\bottomrule
+\multicolumn{6}{l}{$^{\dagger}$still climbing; transition late and non-monotonic (Sec.~\ref{sec:res3}).}
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]\centering
+\includegraphics[width=\textwidth]{fig_curves.png}
+\caption{Training dynamics, $a+b \bmod 307$. \textbf{Left:} v2 nested (green) vs
+baseline (blue), seeds 0--4, 8k steps --- v2 groks early on 4/5 seeds; seed 4 (bottom
+green) lags. \textbf{Middle:} ablation 2$\times$2 --- only configurations containing
+ReZero gates learn. \textbf{Right:} baseline at 16k steps (blue, seeds 0--2) never
+reaches 100\%, while v2 at 8k (green) is already perfect; the hard seed 4 at 16k
+(dashed green) climbs slowly and unstably.}
+\end{figure}
+
+On the easy task ($p{=}101$, 50k samples) v2 nested also reaches 100\% (v1: 80.1\%).
+
+\subsection{Boundaries: scale, a second task, and one hard seed}
+\label{sec:res3}
+\textbf{15-layer fully nested (G=3, 74 passes/step):} with ReZero gates, test
+accuracy 0.3\% after 4k steps (batch 256) --- loss flat at $\ln 308$. The depth of
+tying depth, not the fixes, is the limiting factor: $G{=}2$ (10 passes) succeeds, $G{=}3$
+(74 passes) does not within this budget.
+
+\textbf{Parity (10-bit):} \emph{null} for both plain 5-layer and v2 nested --- loss
+flat at $\ln 2$ throughout (plain: 6k steps completed; v2: killed at 2k with no sign
+of learning). Consistent with the difficulty of parity for small attention models at
+limited budgets; not discriminative here.
+
+\textbf{Hard seed (seed 4):} v2 nested reaches only 40.0\% at 8k steps and 71.6\% at
+16k, with a non-monotonic trajectory (58\% at 2.5k, collapse to chance, re-climb).
+The baseline on the same seed: 74.3\% at 8k. We report this as a boundary condition:
+grokking instability is a property of the task/budget, not uniquely of looping, and we
+do not claim seed-robust perfection.
+
+% ============================================================
+\section{Discussion}
+\label{sec:disc}
+% ============================================================
+\paragraph{What actually wins.} Against a \emph{parameter-matched} mainstream model
+(2.06M), the fixed nested-loop transformer wins decisively ($100\%$ vs $0.3\%$ at 8k):
+weight sharing lets executed depth (10 group-passes $\times$ 5 layers) exceed what
+plain depth of the same size can be trained to in this regime. Against the
+\emph{smaller} plain 5-layer baseline, v2 wins on 4/5 seeds at half the budget of the
+baseline's 16k run, but costs $\sim6\times$ wall-clock per step (908\,s vs 147\,s for
+8k steps on M1 Max). The honest claim: \emph{nested loops + ReZero gates make deep
+weight tying trainable where plain depth fails}, not ``faster than mainstream''.
+
+\paragraph{Grokking sensitivity.} Identical configurations differing only in RNG
+carry-over swung $\sim20$ accuracy points at the 8k-step mark, and one of five seeds
+showed a late, non-monotonic transition; phase-transition timing is a first-class
+experimental variable \citep{power2022grokking}.
+
+\paragraph{When to use the template.} Parameter-bounded deployment; tasks with known
+iterative solutions where executed depth should exceed parameter depth
+\citep{fan2025looped}; distillation targets for recurrent-depth models. \emph{Not}
+for wall-clock-sensitive training of small tasks, and not at nesting depths beyond
+$\sim$10 passes/step without larger budgets.
+
+\paragraph{Limitations.} Two synthetic tasks (one null); models $\le3$M parameters;
+single consumer GPU; five seeds with one hard seed; untuned baselines; no
+length-generalisation or language-model evaluation; hand-specified schedule counts (a
+learned router could adapt them); pass embeddings index absolute schedule position,
+which may not transfer to variable-depth inference. Claims are scoped to algorithmic
+diagnostics.
+
+% ============================================================
+\section{Conclusion}
+% ============================================================
+Nested halving loop schedules are viable weight-sharing templates \emph{only} with
+identity-initialised residual gates; schedule embeddings are optional. With ReZero
+gates, a 2M-parameter nested-loop transformer solves $a+b \bmod 307$ perfectly on 4/5
+seeds in 8k steps --- outperforming a plain 5-layer baseline (never $>$91.7\% on any
+seed at 8k, plateaued at 76--83\% at 16k) and a parameter-matched 10-layer transformer
+(at chance) --- while deeper nesting (74 passes), parity, and one hard seed remain out
+of reach at this scale. Code, schedules, checkpoints and all logs (including negative
+results) are released with this note.
+
+\paragraph{Code.} Repository to be added at submission (github.com/ahmedshahmy).
+
+% ============================================================
+\appendix
+\section{Reproducibility}
+% ============================================================
+\begin{table}[h]\centering
+\small
+\begin{tabular}{ll}
+\toprule
+Hyperparameter & Value \\
+\midrule
+Block structure      & pre-LN; MHA + GELU FFN (4$\times$); dropout 0.1 \\
+Width / heads        & $d{=}128$, 4 heads \\
+Group size           & 5 layers (fixed by template) \\
+Schedule             & nested, $G{=}2$ (10 group-passes); flat variants also tested \\
+ReZero gate init     & 0.0 (learnable scalar per residual branch) \\
+Pass embeddings      & optional; dim $d$, init $\mathcal{N}(0, 0.02)$ \\
+Optimizer            & AdamW, wd 0.01, grad-clip 1.0 \\
+LR schedule          & one-cycle, peak $3\!\times\!10^{-3}$ (2e-3 for G3), pct\_start 0.1 \\
+Batch / steps        & 512 / 8k (256 / 4k for G3; 16k for extended runs) \\
+Data                 & 120k train / 10k test (p=307); 50k / 10k (p=101); splits fixed (seeds 1/2) \\
+Seeds (init/batches) & 0--4 \\
+Hardware             & Apple M1 Max 64\,GB, PyTorch MPS \\
+Wall-clock           & base5@8k $\approx$150\,s; v2@8k $\approx$900\,s; v2@16k $\approx$1850\,s \\
+\bottomrule
+\end{tabular}
+\end{table}
+All runs are single-process; every configuration's log, checkpoint and result JSON is
+included in the release, including negative results (sparse-coverage moduli, G=3
+nesting, parity).
+
+\begin{thebibliography}{9}
+
+\bibitem{srivastava2015highway}
+R.~K.~Srivastava, K.~Greff, and J.~Schmidhuber.
+\newblock Highway Networks. arXiv:1505.00387, 2015.
+
+\bibitem{dehghani2019universal}
+M.~Dehghani, S.~Gouws, O.~Vinyals, J.~Uszkoreit, and L.~Kaiser.
+\newblock Universal Transformers. In \emph{ICLR 2019}. arXiv:1807.03819.
+
+\bibitem{bai2019deq}
+S.~Bai, J.~Z.~Collier, J.~Bertaina, X.~Geng, Z.~Kumar, J.~Z.~Kolter, and E.~Xing.
+\newblock Deep Equilibrium Models. In \emph{NeurIPS 2019}. arXiv:1909.01377.
+
+\bibitem{lan2020albert}
+Z.~Lan, M.~Chen, S.~Goodman, K.~Gimpel, P.~Goyal, M.~Ghahramani, D.~Das, et al.
+\newblock ALBERT: A Lite BERT for Self-supervised Learning of Language Representations.
+In \emph{ICLR 2020}. arXiv:1909.11942.
+
+\bibitem{power2022grokking}
+A.~Power, Y.~Burda, H.~Ghorbani, T.~Goyal, Q.~Hu, and D.~Amodei.
+\newblock Grokking: Generalization Beyond Overfitting on Small Algorithmic Datasets.
+arXiv:2201.02177, 2022.
+
+\bibitem{bachlechner2021rezero}
+T.~Bachlechner, B.~P.~Majumder, H.~H.~Mao, G.~W.~Cottrell, and J.~McAuley.
+\newblock ReZero is All You Need: Fast Convergence at Large Depth. In \emph{UAI 2021}.
+arXiv:2003.04887.
+
+\bibitem{fan2025looped}
+Y.~Fan, Y.~Du, K.~Ramchandran, and K.~Lee.
+\newblock Looped Transformers for Length Generalization. In \emph{ICLR 2025}.
+arXiv:2409.15647.
+
+\bibitem{le2026looped}
+M.~Le, T.~G.~Doan, B.-N.~Dao, M.~C.~Xuan, B.~A.~Nguyen, P.~C.~Long,
+H.~H.~Nguyen, Q.~Tran, Q.~Dao, Y.~Liu, D.~N.~Metaxas, J.~Chen, Y.~C.~Lin,
+and L.~Ngo Van.
+\newblock Looped Transformers: Architecture, Training, and Inference.
+arXiv:2611.35712, 2026.
+
+\end{thebibliography}
+
+\end{document}

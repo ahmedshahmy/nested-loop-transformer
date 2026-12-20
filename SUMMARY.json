@@ -1,0 +1,184 @@
+{
+  "exp1_p101_50k": {
+    "A_baseline_5layer": 1.0,
+    "B_loop_x2_tied": 0.9972,
+    "C_loop_x2_untied": 0.997
+  },
+  "exp2_p101_2k_lowdata": {
+    "A_baseline_5layer": 0.2556,
+    "B_loop_x2_tied": 0.2621,
+    "C_loop_x2_untied": 0.2269
+  },
+  "exp3_p307_120k_hardmod": {
+    "A_baseline_5layer": 0.9056,
+    "B_loop_x2_tied": 0.0108,
+    "C_loop_x2_untied": 0.2608
+  },
+  "exp4_nested_loops": {
+    "G2_flat_p307": {
+      "G": 2,
+      "mode": "flat",
+      "P": 307,
+      "params": 2062516,
+      "effective_passes": [
+        4,
+        2
+      ],
+      "acc": 0.0651,
+      "best": 0.0947
+    },
+    "G2_nested_p101": {
+      "G": 2,
+      "mode": "nested",
+      "P": 101,
+      "params": 2009574,
+      "effective_passes": [
+        8,
+        2
+      ],
+      "acc": 0.8011,
+      "best": 0.8179
+    },
+    "G2_nested_p307": {
+      "G": 2,
+      "mode": "nested",
+      "P": 307,
+      "params": 2062516,
+      "effective_passes": [
+        8,
+        2
+      ],
+      "acc": 0.0142,
+      "best": 0.0142
+    },
+    "G3_flat_p307": {
+      "G": 3,
+      "mode": "flat",
+      "P": 307,
+      "params": 3053876,
+      "effective_passes": [
+        8,
+        4,
+        2
+      ],
+      "acc": 0.0386,
+      "best": 0.0924
+    }
+  },
+  "exp5_fair_compare_p307_8k": {
+    "base5_p307": {
+      "acc": 0.7047,
+      "best": 0.7047,
+      "params": 1071156
+    },
+    "plain10_p307": {
+      "acc": 0.0034,
+      "best": 0.0045,
+      "params": 2062516
+    }
+  },
+  "exp6_v2_improved_p307_8k": {
+    "v2_G2_flat_p307": {
+      "acc": 1.0,
+      "best": 1.0,
+      "params": 2063304,
+      "pass_emb": true,
+      "gate_init": 0.0,
+      "cur_frac": 0.0
+    },
+    "v2_G2_nested_p307": {
+      "acc": 1.0,
+      "best": 1.0,
+      "params": 2063816,
+      "pass_emb": true,
+      "gate_init": 0.0,
+      "cur_frac": 0.0
+    },
+    "v2_G2_nested_p307_cur30": {
+      "acc": 1.0,
+      "best": 1.0,
+      "params": 2063816,
+      "pass_emb": true,
+      "gate_init": 0.0,
+      "cur_frac": 0.3
+    }
+  },
+  "exp7_multiseed_p307_8k": {
+    "1": {
+      "base5": {
+        "acc": 0.7432,
+        "best": 0.7503,
+        "params": 1071156
+      },
+      "v2G2nested": {
+        "acc": 1.0,
+        "best": 1.0,
+        "params": 2063816
+      }
+    },
+    "2": {
+      "base5": {
+        "acc": 0.917,
+        "best": 0.917,
+        "params": 1071156
+      },
+      "v2G2nested": {
+        "acc": 1.0,
+        "best": 1.0,
+        "params": 2063816
+      }
+    },
+    "0": {
+      "base5": {
+        "acc": 0.7047,
+        "best": 0.7047,
+        "params": 1071156
+      },
+      "v2G2nested": {
+        "acc": 1.0,
+        "best": 1.0,
+        "params": 2063816
+      }
+    }
+  },
+  "exp8_scale_G3_nested_p307": {
+    "final_test_acc": 0.0031,
+    "note": "NEGATIVE \u2014 74 passes/step too deep within 4k steps; chance plateau"
+  },
+  "exp9_parity_10bit": {
+    "plain5": 0.4991,
+    "v2G2nested": "killed @2k, chance",
+    "note": "NULL for both \u2014 not discriminative at this scale"
+  },
+  "exp10_v2_p101_sanity": {
+    "v2G2nested_acc": 1.0,
+    "note": "100% (v1 was 80.1%)"
+  },
+  "exp11_submission_round": {
+    "ablation_2x2_p307_8k_seed0": {
+      "neither_v1": 0.014,
+      "pass_emb_only": 0.0037,
+      "rezero_only": 1.0,
+      "both_v2": 1.0,
+      "finding": "ReZero gating is the essential fix; pass-emb alone insufficient (0.4%)"
+    },
+    "seeds_3_4_p307_8k": {
+      "base5": {
+        "s3": 0.8518,
+        "s4": 0.7425
+      },
+      "v2G2nested": {
+        "s3": 1.0,
+        "s4": 0.3997
+      }
+    },
+    "baseline_16k_steps": {
+      "s0": 0.8182,
+      "s1": 0.8275,
+      "s2": 0.7585
+    },
+    "note_s4_16k": "seed4 @16k = 71.6%, still climbing, non-monotonic (58% @2.5k -> chance -> re-climb); reported as boundary condition",
+    "baseline_16k_mean": 0.8014,
+    "baseline_8k_5seed_mean": 0.7918
+  }
+}

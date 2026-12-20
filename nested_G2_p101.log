@@ -1,0 +1,32 @@
+groups=2 (10 layers)
+  flat   schedule (6 group passes), effective per group: [4, 2]
+  nested schedule (10 group passes), effective per group: [8, 2]
+  [G2_nested_p101] step    500/8000  loss 4.6225  test_acc 0.0085  (59s)
+  [G2_nested_p101] step   1000/8000  loss 4.6183  test_acc 0.0102  (112s)
+  [G2_nested_p101] step   1500/8000  loss 4.5747  test_acc 0.0117  (164s)
+  [G2_nested_p101] step   2000/8000  loss 2.2550  test_acc 0.1395  (217s)
+  [G2_nested_p101] step   2500/8000  loss 1.2517  test_acc 0.2482  (270s)
+  [G2_nested_p101] step   3000/8000  loss 0.9142  test_acc 0.5094  (323s)
+  [G2_nested_p101] step   3500/8000  loss 0.5397  test_acc 0.4507  (375s)
+  [G2_nested_p101] step   4000/8000  loss 0.3908  test_acc 0.6262  (428s)
+  [G2_nested_p101] step   4500/8000  loss 0.2846  test_acc 0.5169  (481s)
+  [G2_nested_p101] step   5000/8000  loss 0.1610  test_acc 0.7281  (534s)
+  [G2_nested_p101] step   5500/8000  loss 0.1001  test_acc 0.7202  (587s)
+  [G2_nested_p101] step   6000/8000  loss 0.0613  test_acc 0.6572  (652s)
+  [G2_nested_p101] step   6500/8000  loss 0.0713  test_acc 0.7305  (705s)
+  [G2_nested_p101] step   7000/8000  loss 0.0454  test_acc 0.7937  (758s)
+  [G2_nested_p101] step   7500/8000  loss 0.0758  test_acc 0.8179  (811s)
+  [G2_nested_p101] step   8000/8000  loss 0.0198  test_acc 0.8011  (864s)
+  [G2_nested_p101] DONE acc=0.8011 params=2,009,574 passes=10 in 864s
+
+{
+  "variant": "G2_nested_p101",
+  "params": 2009574,
+  "group_passes": 10,
+  "effective_passes_per_group": [
+    8,
+    2
+  ],
+  "final_test_acc": 0.8011,
+  "best_test_acc": 0.8179
+}

@@ -1,0 +1,10 @@
+  [v2_G3_nested_p307] step    500/4000  loss 5.7324  acc 0.0031  (299s)
+  [v2_G3_nested_p307] step   1000/4000  loss 5.7250  acc 0.0027  (573s)
+  [v2_G3_nested_p307] step   1500/4000  loss 5.7299  acc 0.0037  (849s)
+  [v2_G3_nested_p307] step   2000/4000  loss 5.7238  acc 0.0027  (1129s)
+  [v2_G3_nested_p307] step   2500/4000  loss 5.7238  acc 0.0027  (1431s)
+  [v2_G3_nested_p307] step   3000/4000  loss 5.7298  acc 0.0035  (1831s)
+  [v2_G3_nested_p307] step   3500/4000  loss 5.7200  acc 0.0027  (2164s)
+  [v2_G3_nested_p307] step   4000/4000  loss 5.7278  acc 0.0031  (2516s)
+  [v2_G3_nested_p307] DONE acc=0.0031 best=0.0037 params=3,063,378 in 2522s
+

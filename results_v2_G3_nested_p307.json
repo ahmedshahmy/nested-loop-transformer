@@ -1,0 +1,18 @@
+{
+  "variant": "v2_G3_nested_p307",
+  "G": 3,
+  "mode": "nested",
+  "P": 307,
+  "params": 3063378,
+  "effective_passes_per_group": [
+    64,
+    8,
+    2
+  ],
+  "group_passes": 74,
+  "budget": "4000 steps, batch 256, lr 2e-3",
+  "final_test_acc": 0.0031,
+  "best_test_acc": 0.0037,
+  "train_seconds": 2522,
+  "note": "NEGATIVE: 74 group-passes (370 layer-passes) per step too deep to escape the chance plateau within 4k steps; loss flat at ln(308)\u22485.73. G=2 nested (10 passes) with same fixes reached 100% \u2014 depth of tying, not the fixes, is the limiting factor."
+}

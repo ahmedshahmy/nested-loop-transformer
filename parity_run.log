@@ -1,0 +1,10 @@
+  [plain5] step  1000/6000 loss 0.6933 evalN10 0.4991 OOD_N16 0.4970 (68s)
+  [plain5] step  2000/6000 loss 0.6937 evalN10 0.4991 OOD_N16 0.4970 (135s)
+  [plain5] step  3000/6000 loss 0.6931 evalN10 0.5001 OOD_N16 0.4967 (202s)
+  [plain5] step  4000/6000 loss 0.6931 evalN10 0.4991 OOD_N16 0.4970 (265s)
+  [plain5] step  5000/6000 loss 0.6932 evalN10 0.4991 OOD_N16 0.4970 (302s)
+  [plain5] step  6000/6000 loss 0.6930 evalN10 0.4991 OOD_N16 0.4970 (370s)
+  [plain5] DONE {'variant': 'plain5', 'params': 994178, 'eval_len10': 0.4991, 'ood_len16': 0.497, 'train_seconds': 370}
+
+  [v2G2nested] step  1000/6000 loss 0.6945 evalN10 0.5009 OOD_N16 0.5030 (446s)
+  [v2G2nested] step  2000/6000 loss 0.6931 evalN10 0.4991 OOD_N16 0.4970 (916s)

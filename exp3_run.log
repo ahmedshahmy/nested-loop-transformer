@@ -1,0 +1,83 @@
+  [A_baseline_5layer__exp3] step    500/10000  loss 5.6929  test_acc 0.0048  (13s)
+  [A_baseline_5layer__exp3] step   1000/10000  loss 3.4134  test_acc 0.0589  (22s)
+  [A_baseline_5layer__exp3] step   1500/10000  loss 2.5514  test_acc 0.1083  (31s)
+  [A_baseline_5layer__exp3] step   2000/10000  loss 2.2325  test_acc 0.1862  (40s)
+  [A_baseline_5layer__exp3] step   2500/10000  loss 2.0453  test_acc 0.1946  (49s)
+  [A_baseline_5layer__exp3] step   3000/10000  loss 1.6874  test_acc 0.2937  (59s)
+  [A_baseline_5layer__exp3] step   3500/10000  loss 1.6669  test_acc 0.2595  (68s)
+  [A_baseline_5layer__exp3] step   4000/10000  loss 1.8605  test_acc 0.2582  (77s)
+  [A_baseline_5layer__exp3] step   4500/10000  loss 1.4460  test_acc 0.3631  (86s)
+  [A_baseline_5layer__exp3] step   5000/10000  loss 1.2975  test_acc 0.4118  (95s)
+  [A_baseline_5layer__exp3] step   5500/10000  loss 1.2394  test_acc 0.3955  (104s)
+  [A_baseline_5layer__exp3] step   6000/10000  loss 1.0041  test_acc 0.5553  (114s)
+  [A_baseline_5layer__exp3] step   6500/10000  loss 0.9693  test_acc 0.5803  (123s)
+  [A_baseline_5layer__exp3] step   7000/10000  loss 0.8104  test_acc 0.6168  (132s)
+  [A_baseline_5layer__exp3] step   7500/10000  loss 0.7615  test_acc 0.6982  (141s)
+  [A_baseline_5layer__exp3] step   8000/10000  loss 0.6878  test_acc 0.7454  (150s)
+  [A_baseline_5layer__exp3] step   8500/10000  loss 0.6286  test_acc 0.7991  (159s)
+  [A_baseline_5layer__exp3] step   9000/10000  loss 0.5685  test_acc 0.8545  (168s)
+  [A_baseline_5layer__exp3] step   9500/10000  loss 0.5221  test_acc 0.8889  (177s)
+  [A_baseline_5layer__exp3] step  10000/10000  loss 0.5177  test_acc 0.9056  (187s)
+  [A_baseline_5layer__exp3] DONE acc=0.9056 (carry 0.9045 / no-carry 0.9080) params=1,071,156 in 187s
+
+  [B_loop_x2_tied__exp3] step    500/10000  loss 5.7206  test_acc 0.0038  (13s)
+  [B_loop_x2_tied__exp3] step   1000/10000  loss 5.7195  test_acc 0.0030  (27s)
+  [B_loop_x2_tied__exp3] step   1500/10000  loss 5.7312  test_acc 0.0028  (40s)
+  [B_loop_x2_tied__exp3] step   2000/10000  loss 5.7280  test_acc 0.0038  (54s)
+  [B_loop_x2_tied__exp3] step   2500/10000  loss 5.7279  test_acc 0.0036  (67s)
+  [B_loop_x2_tied__exp3] step   3000/10000  loss 5.7304  test_acc 0.0048  (81s)
+  [B_loop_x2_tied__exp3] step   3500/10000  loss 5.7219  test_acc 0.0042  (94s)
+  [B_loop_x2_tied__exp3] step   4000/10000  loss 5.7124  test_acc 0.0033  (107s)
+  [B_loop_x2_tied__exp3] step   4500/10000  loss 5.7033  test_acc 0.0034  (121s)
+  [B_loop_x2_tied__exp3] step   5000/10000  loss 5.6906  test_acc 0.0038  (134s)
+  [B_loop_x2_tied__exp3] step   5500/10000  loss 5.6876  test_acc 0.0040  (148s)
+  [B_loop_x2_tied__exp3] step   6000/10000  loss 5.6789  test_acc 0.0033  (161s)
+  [B_loop_x2_tied__exp3] step   6500/10000  loss 5.6603  test_acc 0.0058  (175s)
+  [B_loop_x2_tied__exp3] step   7000/10000  loss 5.6525  test_acc 0.0074  (188s)
+  [B_loop_x2_tied__exp3] step   7500/10000  loss 5.5662  test_acc 0.0069  (201s)
+  [B_loop_x2_tied__exp3] step   8000/10000  loss 5.5674  test_acc 0.0094  (215s)
+  [B_loop_x2_tied__exp3] step   8500/10000  loss 5.4840  test_acc 0.0097  (228s)
+  [B_loop_x2_tied__exp3] step   9000/10000  loss 5.5390  test_acc 0.0111  (241s)
+  [B_loop_x2_tied__exp3] step   9500/10000  loss 5.5057  test_acc 0.0105  (254s)
+  [B_loop_x2_tied__exp3] step  10000/10000  loss 5.5007  test_acc 0.0108  (267s)
+  [B_loop_x2_tied__exp3] DONE acc=0.0108 (carry 0.0109 / no-carry 0.0107) params=1,071,156 in 267s
+
+  [C_loop_x2_untied__exp3] step    500/10000  loss 5.7398  test_acc 0.0032  (24s)
+  [C_loop_x2_untied__exp3] step   1000/10000  loss 5.7248  test_acc 0.0041  (49s)
+  [C_loop_x2_untied__exp3] step   1500/10000  loss 5.7211  test_acc 0.0045  (73s)
+  [C_loop_x2_untied__exp3] step   2000/10000  loss 5.7197  test_acc 0.0026  (98s)
+  [C_loop_x2_untied__exp3] step   2500/10000  loss 5.7274  test_acc 0.0030  (122s)
+  [C_loop_x2_untied__exp3] step   3000/10000  loss 5.7283  test_acc 0.0035  (147s)
+  [C_loop_x2_untied__exp3] step   3500/10000  loss 5.7035  test_acc 0.0033  (183s)
+  [C_loop_x2_untied__exp3] step   4000/10000  loss 5.4210  test_acc 0.0060  (208s)
+  [C_loop_x2_untied__exp3] step   4500/10000  loss 4.6043  test_acc 0.0168  (232s)
+  [C_loop_x2_untied__exp3] step   5000/10000  loss 3.9157  test_acc 0.0272  (257s)
+  [C_loop_x2_untied__exp3] step   5500/10000  loss 3.6754  test_acc 0.0349  (282s)
+  [C_loop_x2_untied__exp3] step   6000/10000  loss 2.1869  test_acc 0.1844  (306s)
+  [C_loop_x2_untied__exp3] step   6500/10000  loss 1.9589  test_acc 0.2092  (331s)
+  [C_loop_x2_untied__exp3] step   7000/10000  loss 1.7764  test_acc 0.2259  (355s)
+  [C_loop_x2_untied__exp3] step   7500/10000  loss 1.6568  test_acc 0.2763  (380s)
+  [C_loop_x2_untied__exp3] step   8000/10000  loss 1.7476  test_acc 0.2690  (405s)
+  [C_loop_x2_untied__exp3] step   8500/10000  loss 1.5569  test_acc 0.2541  (429s)
+  [C_loop_x2_untied__exp3] step   9000/10000  loss 1.6412  test_acc 0.2747  (454s)
+  [C_loop_x2_untied__exp3] step   9500/10000  loss 1.6595  test_acc 0.2783  (478s)
+  [C_loop_x2_untied__exp3] step  10000/10000  loss 1.6038  test_acc 0.2608  (511s)
+  [C_loop_x2_untied__exp3] DONE acc=0.2608 (carry 0.2612 / no-carry 0.2600) params=2,062,516 in 511s
+
+{
+  "A_baseline_5layer": {
+    "acc": 0.9056,
+    "best": 0.9056,
+    "params": 1071156
+  },
+  "B_loop_x2_tied": {
+    "acc": 0.0108,
+    "best": 0.0111,
+    "params": 1071156
+  },
+  "C_loop_x2_untied": {
+    "acc": 0.2608,
+    "best": 0.2783,
+    "params": 2062516
+  }
+}

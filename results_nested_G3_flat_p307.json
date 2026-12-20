@@ -1,0 +1,100 @@
+{
+  "variant": "G3_flat_p307",
+  "G": 3,
+  "mode": "flat",
+  "P": 307,
+  "params": 3053876,
+  "group_passes": 14,
+  "effective_passes_per_group": [
+    8,
+    4,
+    2
+  ],
+  "final_test_acc": 0.0386,
+  "best_test_acc": 0.0924,
+  "acc_with_carry": 0.0346,
+  "acc_no_carry": 0.0471,
+  "train_seconds": 1186,
+  "history": [
+    {
+      "step": 500,
+      "loss": 5.7406,
+      "test_acc": 0.003
+    },
+    {
+      "step": 1000,
+      "loss": 5.726,
+      "test_acc": 0.0025
+    },
+    {
+      "step": 1500,
+      "loss": 5.7304,
+      "test_acc": 0.0025
+    },
+    {
+      "step": 2000,
+      "loss": 5.7282,
+      "test_acc": 0.0043
+    },
+    {
+      "step": 2500,
+      "loss": 5.7298,
+      "test_acc": 0.003
+    },
+    {
+      "step": 3000,
+      "loss": 5.7218,
+      "test_acc": 0.0035
+    },
+    {
+      "step": 3500,
+      "loss": 5.7211,
+      "test_acc": 0.0041
+    },
+    {
+      "step": 4000,
+      "loss": 4.3304,
+      "test_acc": 0.0268
+    },
+    {
+      "step": 4500,
+      "loss": 3.6416,
+      "test_acc": 0.055
+    },
+    {
+      "step": 5000,
+      "loss": 3.1544,
+      "test_acc": 0.0772
+    },
+    {
+      "step": 5500,
+      "loss": 2.9176,
+      "test_acc": 0.0459
+    },
+    {
+      "step": 6000,
+      "loss": 2.8398,
+      "test_acc": 0.0924
+    },
+    {
+      "step": 6500,
+      "loss": 2.5741,
+      "test_acc": 0.0274
+    },
+    {
+      "step": 7000,
+      "loss": 2.5488,
+      "test_acc": 0.0629
+    },
+    {
+      "step": 7500,
+      "loss": 2.3669,
+      "test_acc": 0.0333
+    },
+    {
+      "step": 8000,
+      "loss": 2.4033,
+      "test_acc": 0.0386
+    }
+  ]
+}

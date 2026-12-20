@@ -1,0 +1,110 @@
+  [base5_s1] step    500/8000  loss 5.6955  test_acc 0.0036  (13s)
+  [base5_s1] step   1000/8000  loss 3.0483  test_acc 0.0680  (25s)
+  [base5_s1] step   1500/8000  loss 2.6511  test_acc 0.1028  (42s)
+  [base5_s1] step   2000/8000  loss 2.1587  test_acc 0.1817  (59s)
+  [base5_s1] step   2500/8000  loss 1.9526  test_acc 0.2239  (75s)
+  [base5_s1] step   3000/8000  loss 1.7964  test_acc 0.2695  (91s)
+  [base5_s1] step   3500/8000  loss 1.6110  test_acc 0.2896  (108s)
+  [base5_s1] step   4000/8000  loss 1.6428  test_acc 0.3149  (126s)
+  [base5_s1] step   4500/8000  loss 1.3953  test_acc 0.3801  (145s)
+  [base5_s1] step   5000/8000  loss 1.3746  test_acc 0.3998  (163s)
+  [base5_s1] step   5500/8000  loss 1.1920  test_acc 0.4737  (182s)
+  [base5_s1] step   6000/8000  loss 1.1103  test_acc 0.5196  (200s)
+  [base5_s1] step   6500/8000  loss 0.8637  test_acc 0.6648  (218s)
+  [base5_s1] step   7000/8000  loss 0.8603  test_acc 0.6980  (237s)
+  [base5_s1] step   7500/8000  loss 0.8283  test_acc 0.7503  (255s)
+  [base5_s1] step   8000/8000  loss 0.8397  test_acc 0.7432  (272s)
+  [base5_s1] DONE acc=0.7432 (carry 0.7459 / no-carry 0.7375) params=1,071,156 in 272s
+
+  [v2G2nested_s1] step    500/8000  loss 5.6783  acc 0.0037  (71s)
+  [v2G2nested_s1] step   1000/8000  loss 5.5373  acc 0.0125  (127s)
+  [v2G2nested_s1] step   1500/8000  loss 2.2244  acc 0.2331  (183s)
+  [v2G2nested_s1] step   2000/8000  loss 1.7511  acc 0.3148  (239s)
+  [v2G2nested_s1] step   2500/8000  loss 1.4473  acc 0.4106  (295s)
+  [v2G2nested_s1] step   3000/8000  loss 1.1906  acc 0.4567  (352s)
+  [v2G2nested_s1] step   3500/8000  loss 1.3201  acc 0.4840  (408s)
+  [v2G2nested_s1] step   4000/8000  loss 0.8718  acc 0.5740  (464s)
+  [v2G2nested_s1] step   4500/8000  loss 0.8066  acc 0.6712  (520s)
+  [v2G2nested_s1] step   5000/8000  loss 0.4216  acc 0.8500  (576s)
+  [v2G2nested_s1] step   5500/8000  loss 0.2787  acc 0.9280  (632s)
+  [v2G2nested_s1] step   6000/8000  loss 0.1845  acc 0.9878  (693s)
+  [v2G2nested_s1] step   6500/8000  loss 0.0755  acc 0.9980  (749s)
+  [v2G2nested_s1] step   7000/8000  loss 0.0262  acc 1.0000  (806s)
+  [v2G2nested_s1] step   7500/8000  loss 0.0216  acc 1.0000  (862s)
+  [v2G2nested_s1] step   8000/8000  loss 0.0175  acc 1.0000  (919s)
+  [v2G2nested_s1] DONE acc=1.0 best=1.0 params=2,063,816 in 919s
+
+  [base5_s2] step    500/8000  loss 5.6554  test_acc 0.0043  (9s)
+  [base5_s2] step   1000/8000  loss 3.0405  test_acc 0.0889  (18s)
+  [base5_s2] step   1500/8000  loss 2.4751  test_acc 0.1379  (28s)
+  [base5_s2] step   2000/8000  loss 2.1671  test_acc 0.1802  (37s)
+  [base5_s2] step   2500/8000  loss 1.9981  test_acc 0.2164  (46s)
+  [base5_s2] step   3000/8000  loss 1.7985  test_acc 0.2549  (55s)
+  [base5_s2] step   3500/8000  loss 1.6873  test_acc 0.2892  (64s)
+  [base5_s2] step   4000/8000  loss 1.9722  test_acc 0.2135  (74s)
+  [base5_s2] step   4500/8000  loss 1.3901  test_acc 0.3690  (83s)
+  [base5_s2] step   5000/8000  loss 1.1857  test_acc 0.4647  (92s)
+  [base5_s2] step   5500/8000  loss 1.0194  test_acc 0.5534  (101s)
+  [base5_s2] step   6000/8000  loss 0.9312  test_acc 0.6179  (110s)
+  [base5_s2] step   6500/8000  loss 0.8053  test_acc 0.7094  (120s)
+  [base5_s2] step   7000/8000  loss 0.7342  test_acc 0.8353  (129s)
+  [base5_s2] step   7500/8000  loss 0.6907  test_acc 0.8926  (138s)
+  [base5_s2] step   8000/8000  loss 0.6832  test_acc 0.9170  (147s)
+  [base5_s2] DONE acc=0.9170 (carry 0.9180 / no-carry 0.9149) params=1,071,156 in 147s
+
+  [v2G2nested_s2] step    500/8000  loss 5.6555  acc 0.0043  (56s)
+  [v2G2nested_s2] step   1000/8000  loss 5.5779  acc 0.0069  (112s)
+  [v2G2nested_s2] step   1500/8000  loss 5.3926  acc 0.0200  (168s)
+  [v2G2nested_s2] step   2000/8000  loss 2.1564  acc 0.3273  (227s)
+  [v2G2nested_s2] step   2500/8000  loss 0.0819  acc 0.9919  (283s)
+  [v2G2nested_s2] step   3000/8000  loss 0.0184  acc 0.9967  (340s)
+  [v2G2nested_s2] step   3500/8000  loss 0.0238  acc 0.9965  (396s)
+  [v2G2nested_s2] step   4000/8000  loss 0.0066  acc 0.9969  (453s)
+  [v2G2nested_s2] step   4500/8000  loss 0.0125  acc 0.9985  (509s)
+  [v2G2nested_s2] step   5000/8000  loss 0.0002  acc 1.0000  (565s)
+  [v2G2nested_s2] step   5500/8000  loss 0.0000  acc 1.0000  (622s)
+  [v2G2nested_s2] step   6000/8000  loss 0.0000  acc 1.0000  (679s)
+  [v2G2nested_s2] step   6500/8000  loss 0.0000  acc 1.0000  (735s)
+  [v2G2nested_s2] step   7000/8000  loss 0.0000  acc 1.0000  (796s)
+  [v2G2nested_s2] step   7500/8000  loss 0.0000  acc 1.0000  (870s)
+  [v2G2nested_s2] step   8000/8000  loss 0.0000  acc 1.0000  (936s)
+  [v2G2nested_s2] DONE acc=1.0 best=1.0 params=2,063,816 in 936s
+
+{
+  "1": {
+    "base5": {
+      "acc": 0.7432,
+      "best": 0.7503,
+      "params": 1071156
+    },
+    "v2G2nested": {
+      "acc": 1.0,
+      "best": 1.0,
+      "params": 2063816
+    }
+  },
+  "2": {
+    "base5": {
+      "acc": 0.917,
+      "best": 0.917,
+      "params": 1071156
+    },
+    "v2G2nested": {
+      "acc": 1.0,
+      "best": 1.0,
+      "params": 2063816
+    }
+  },
+  "0": {
+    "base5": {
+      "acc": 0.7047,
+      "best": 0.7047,
+      "params": 1071156
+    },
+    "v2G2nested": {
+      "acc": 1.0,
+      "best": 1.0,
+      "params": 2063816
+    }
+  }
+}
