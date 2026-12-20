@@ -5,7 +5,7 @@
 \usepackage{graphicx}
 \usepackage{hyperref}
 
-\title{Loops Within Loops: Nested Weight-Sharing Schedules for\Transformers on Modular Arithmetic\\\large (an empirical note with ablations and five seeds)}
+\title{Loops Within Loops: Nested Weight-Sharing Schedules for\\ Transformers on Modular Arithmetic\\\large (an empirical note with ablations and five seeds)}
 \author{Ahamed Shahmy\\\small Independent researcher, Swansea, UK}
 \date{December 2026}
 
@@ -41,9 +41,9 @@ and release code, schedules, checkpoints and all logs including negative results
 A standard transformer pays for depth in parameters: one forward pass per layer.
 Looped (weight-tied) transformers apply a shared stack of layers multiple times,
 buying executed depth with computation instead of capacity
-\citep{dehghani2019universal,bai2019deq,srivastava2015highway}. This is attractive where
+\cite{dehghani2019universal,bai2019deq,srivastava2015highway}. This is attractive where
 parameters are the binding constraint and tasks admit iterative solutions
-\citep{fan2025looped}, but weight tying is also known to complicate optimisation, and
+\cite{fan2025looped}, but weight tying is also known to complicate optimisation, and
 matched-budget comparisons against mainstream architectures on \emph{hard} algorithmic
 tasks are scarce.
 
@@ -73,25 +73,25 @@ gives $(8,4,2)$. We make five contributions:
 % ============================================================
 \paragraph{Weight tying / recurrent depth.}
 The Universal Transformer applies one shared block $T$ times with step embeddings
-\citep{dehghani2019universal}; Deep Equilibrium Models cast tied computation as
-fixed-point solve \citep{bai2019deq}; ALBERT ties layers for compression
-\citep{lan2020albert}. ReZero showed zero-initialised residual gates enable stable
-training at extreme depth \citep{bachlechner2021rezero}; our ablation shows ReZero is
+\cite{dehghani2019universal}; Deep Equilibrium Models cast tied computation as
+fixed-point solve \cite{bai2019deq}; ALBERT ties layers for compression
+\cite{lan2020albert}. ReZero showed zero-initialised residual gates enable stable
+training at extreme depth \cite{bachlechner2021rezero}; our ablation shows ReZero is
 also what makes \emph{deeply nested} tying trainable, and that pass-identity signals
 are secondary in this regime.
 
 \paragraph{Grokking and algorithmic tasks.}
 Modular addition is the canonical grokking benchmark: memorisation first, then a late
-phase transition to a generalising circuit \citep{power2022grokking}. Transition timing
+phase transition to a generalising circuit \cite{power2022grokking}. Transition timing
 is highly sensitive to schedule, data coverage and seeds; we observed $20$-point
 accuracy swings between identical configurations differing only in RNG carry-over, and
 one of five seeds whose transition is late and non-monotonic (Sec.~\ref{sec:res3}).
 
 \paragraph{Looped transformers, recently.}
 Fan et al.\ show looped transformers with adaptive step counts improve length
-generalisation on RASP-L-composed tasks \citep{fan2025looped}; Le et al.\ survey
+generalisation on RASP-L-composed tasks \cite{fan2025looped}; Le et al.\ survey
 architecture/training/inference axes and argue the benefits of parameter sharing depend
-on resource constraints and evaluation metrics \citep{le2026looped}. Our contribution
+on resource constraints and evaluation metrics \cite{le2026looped}. Our contribution
 fits their framing: a fixed halving-nested schedule plus one stabilising fix,
 evaluated against mainstream baselines at matched budget, with wall-clock costs stated
 explicitly.
@@ -116,7 +116,7 @@ distinguish pass $j$ from pass $j'$ (a blind fixed-point iteration). Our ablatio
 
 \paragraph{Fixes (v2).}
 (i)~\textbf{ReZero gates}: each residual branch carries a learnable scalar initialised
-to $0$, so the unrolled network starts near identity \citep{bachlechner2021rezero}.
+to $0$, so the unrolled network starts near identity \cite{bachlechner2021rezero}.
 (ii)~\textbf{Schedule (pass) embeddings}: a learned vector per schedule position added
 to the hidden state before each group pass (cf.\ Universal-Transformer step
 embeddings). (iii)~Optional \textbf{loop curriculum}: ramp schedule depth over the
@@ -246,11 +246,11 @@ weight tying trainable where plain depth fails}, not ``faster than mainstream''.
 \paragraph{Grokking sensitivity.} Identical configurations differing only in RNG
 carry-over swung $\sim20$ accuracy points at the 8k-step mark, and one of five seeds
 showed a late, non-monotonic transition; phase-transition timing is a first-class
-experimental variable \citep{power2022grokking}.
+experimental variable \cite{power2022grokking}.
 
 \paragraph{When to use the template.} Parameter-bounded deployment; tasks with known
 iterative solutions where executed depth should exceed parameter depth
-\citep{fan2025looped}; distillation targets for recurrent-depth models. \emph{Not}
+\cite{fan2025looped}; distillation targets for recurrent-depth models. \emph{Not}
 for wall-clock-sensitive training of small tasks, and not at nesting depths beyond
 $\sim$10 passes/step without larger budgets.
 
